@@ -1,0 +1,50 @@
+# =========================
+# Backend - Python
+# =========================
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+backend/__pycache__/
+backend/**/*.pyc
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.venv/
+backend/venv/
+
+# Backend generated files
+backend/storage/
+backend/exports/
+backend/uploads/
+backend/logs/
+
+# =========================
+# Frontend - Node
+# =========================
+frontend/node_modules/
+frontend/.next/
+frontend/dist/
+frontend/build/
+
+# Frontend environment
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+!frontend/.env.example
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+
+# =========================
+# OS
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# General
+# =========================
+*.log
