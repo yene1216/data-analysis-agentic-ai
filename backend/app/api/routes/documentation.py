@@ -7,7 +7,7 @@ router = APIRouter(
     tags=["Documentation"]
 )
 
-templates = Jinja2Templates(directory=Path(__file__).parent.parent / "templates")
+templates = Jinja2Templates(directory=Path(__file__).parent.parent.parent / "templates")
 
 @router.get("", include_in_schema=False)
 async def serve_docs(request: Request):
