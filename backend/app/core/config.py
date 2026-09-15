@@ -93,7 +93,11 @@ class Settings(BaseSettings):
     app_version: str = "1.0.0"
     debug: bool = Field(default=False)
     api_prefix: str = "/api/v1"
-    cors_origins: list[str] = Field(default=["http://localhost:5173", "http://localhost:3000"])
+    cors_origins: list[str] = Field(default=[
+    "http://localhost:5173",
+    "http://localhost:3000",
+    "https://data-analysis-agentic-ai-1.onrender.com",  # your frontend
+    ])
 
     # Sub-settings
     database: DatabaseSettings = DatabaseSettings()

@@ -11,9 +11,6 @@ from app.database.models.base import generate_uuid
 import traceback
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-
-
-
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 async def register(data: UserCreate, db: AsyncSession = Depends(get_db)):
     try:
