@@ -1,0 +1,1815 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vexa AI — Documentation</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0a0f1e;
+        --bg2: #0f1629;
+        --bg3: #141c33;
+        --border: #1e2d4a;
+        --border2: #253450;
+        --blue: #3b82f6;
+        --blue-dim: #1d4ed8;
+        --blue-glow: rgba(59, 130, 246, 0.12);
+        --cyan: #22d3ee;
+        --green: #10b981;
+        --yellow: #f59e0b;
+        --red: #ef4444;
+        --purple: #8b5cf6;
+        --text: #e2e8f0;
+        --text2: #94a3b8;
+        --text3: #64748b;
+        --mono: 'JetBrains Mono', monospace;
+        --sans: 'Inter', system-ui, sans-serif;
+        --radius: 10px;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 15px;
+        line-height: 1.7;
+        min-height: 100vh;
+      }
+
+      /* ── Layout ── */
+      .shell {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      nav {
+        width: 260px;
+        flex-shrink: 0;
+        background: var(--bg2);
+        border-right: 1px solid var(--border);
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        overflow-y: auto;
+        padding: 2rem 0 4rem;
+        z-index: 10;
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 1.5rem 2rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 1.5rem;
+      }
+
+      .nav-icon {
+        width: 32px;
+        height: 32px;
+        background: var(--blue);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .nav-icon svg {
+        width: 18px;
+        height: 18px;
+        fill: white;
+      }
+
+      .nav-brand {
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--text);
+      }
+      .nav-brand span {
+        color: var(--blue);
+      }
+
+      .nav-section {
+        padding: 0 1rem 0.5rem;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text3);
+        margin-top: 1.25rem;
+      }
+
+      nav a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 1.5rem;
+        font-size: 13.5px;
+        color: var(--text2);
+        text-decoration: none;
+        border-radius: 0;
+        transition:
+          color 0.15s,
+          background 0.15s;
+        border-left: 2px solid transparent;
+      }
+
+      nav a:hover {
+        color: var(--text);
+        background: var(--blue-glow);
+        border-left-color: var(--border2);
+      }
+      nav a.active {
+        color: var(--blue);
+        border-left-color: var(--blue);
+        background: var(--blue-glow);
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      main {
+        margin-left: 260px;
+        flex: 1;
+        max-width: 900px;
+        padding: 4rem 3rem 8rem;
+      }
+
+      /* ── Typography ── */
+      h1 {
+        font-size: 2.4rem;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #fff;
+        margin: 3.5rem 0 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+      }
+      h3 {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: var(--text);
+        margin: 2rem 0 0.75rem;
+      }
+      h4 {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text2);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin: 1.5rem 0 0.5rem;
+      }
+
+      p {
+        color: var(--text2);
+        margin-bottom: 1rem;
+        max-width: 70ch;
+      }
+      strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* ── Hero ── */
+      .hero {
+        background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 3rem;
+        margin-bottom: 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: -60px;
+        right: -60px;
+        width: 240px;
+        height: 240px;
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.15) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 20px;
+        padding: 4px 12px;
+        font-size: 12px;
+        color: var(--blue);
+        font-weight: 500;
+        margin-bottom: 1.25rem;
+      }
+
+      .hero-badge::before {
+        content: '●';
+        font-size: 8px;
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+        color: var(--text2);
+        max-width: 56ch;
+      }
+
+      .stat-row {
+        display: flex;
+        gap: 2rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .stat {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .stat-num {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: var(--blue);
+        font-family: var(--mono);
+      }
+      .stat-label {
+        font-size: 12px;
+        color: var(--text3);
+      }
+
+      /* ── Code ── */
+      code {
+        font-family: var(--mono);
+        font-size: 13px;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        padding: 1px 6px;
+        color: var(--cyan);
+      }
+
+      pre {
+        background: var(--bg3);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem 1.5rem;
+        overflow-x: auto;
+        margin: 1rem 0 1.5rem;
+        position: relative;
+      }
+
+      pre code {
+        background: none;
+        border: none;
+        padding: 0;
+        font-size: 13px;
+        color: var(--text);
+        display: block;
+        line-height: 1.7;
+      }
+
+      .pre-label {
+        font-size: 11px;
+        color: var(--text3);
+        font-family: var(--mono);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      /* ── Cards ── */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1rem;
+        margin: 1.25rem 0;
+      }
+
+      .card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        transition: border-color 0.15s;
+      }
+
+      .card:hover {
+        border-color: var(--border2);
+      }
+
+      .card-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.75rem;
+        font-size: 16px;
+      }
+
+      .card h3 {
+        font-size: 0.95rem;
+        margin: 0 0 0.4rem;
+        color: var(--text);
+      }
+      .card p {
+        font-size: 13px;
+        color: var(--text3);
+        margin: 0;
+      }
+
+      /* ── Tool Table ── */
+      .tool-grid {
+        display: grid;
+        gap: 0.5rem;
+        margin: 1rem 0;
+      }
+
+      .tool-row {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 1rem;
+        padding: 0.6rem 0.75rem;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        align-items: start;
+      }
+
+      .tool-name {
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--cyan);
+      }
+
+      .tool-desc {
+        font-size: 13px;
+        color: var(--text2);
+      }
+
+      /* ── Flow ── */
+      .flow {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin: 1.25rem 0;
+      }
+
+      .flow-step {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+      }
+
+      .flow-line {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex-shrink: 0;
+        width: 28px;
+      }
+
+      .flow-dot {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--blue-glow);
+        border: 1px solid rgba(59, 130, 246, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--blue);
+        flex-shrink: 0;
+      }
+
+      .flow-connector {
+        width: 1px;
+        height: 24px;
+        background: var(--border2);
+      }
+
+      .flow-content {
+        padding: 4px 0 20px;
+      }
+      .flow-title {
+        font-weight: 500;
+        color: var(--text);
+        font-size: 14px;
+        margin-bottom: 2px;
+      }
+      .flow-sub {
+        font-size: 13px;
+        color: var(--text3);
+      }
+
+      /* ── Env table ── */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.5rem;
+      }
+      th {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text3);
+        text-align: left;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      td {
+        font-size: 13px;
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text2);
+        vertical-align: top;
+      }
+      td:first-child {
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--cyan);
+        white-space: nowrap;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: var(--bg3);
+      }
+
+      /* ── Badges ── */
+      .badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 500;
+      }
+
+      .badge-blue {
+        background: rgba(59, 130, 246, 0.12);
+        color: var(--blue);
+        border: 1px solid rgba(59, 130, 246, 0.25);
+      }
+      .badge-green {
+        background: rgba(16, 185, 129, 0.12);
+        color: var(--green);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+      }
+      .badge-yellow {
+        background: rgba(245, 158, 11, 0.12);
+        color: var(--yellow);
+        border: 1px solid rgba(245, 158, 11, 0.25);
+      }
+      .badge-red {
+        background: rgba(239, 68, 68, 0.12);
+        color: var(--red);
+        border: 1px solid rgba(239, 68, 68, 0.25);
+      }
+      .badge-purple {
+        background: rgba(139, 92, 246, 0.12);
+        color: var(--purple);
+        border: 1px solid rgba(139, 92, 246, 0.25);
+      }
+
+      /* ── Alert ── */
+      .alert {
+        display: flex;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        border-radius: var(--radius);
+        margin: 1.25rem 0;
+        font-size: 13.5px;
+      }
+
+      .alert-icon {
+        flex-shrink: 0;
+        font-size: 16px;
+        margin-top: 1px;
+      }
+      .alert p {
+        margin: 0;
+      }
+      .alert-warn {
+        background: rgba(245, 158, 11, 0.08);
+        border: 1px solid rgba(245, 158, 11, 0.25);
+        color: #fbbf24;
+      }
+      .alert-info {
+        background: rgba(59, 130, 246, 0.08);
+        border: 1px solid rgba(59, 130, 246, 0.25);
+        color: #93c5fd;
+      }
+
+      /* ── Score visual ── */
+      .score-row {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin: 1rem 0;
+      }
+
+      .score-card {
+        flex: 1;
+        min-width: 140px;
+        padding: 1rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        text-align: center;
+      }
+
+      .score-num {
+        font-size: 2rem;
+        font-weight: 600;
+        font-family: var(--mono);
+      }
+      .score-label {
+        font-size: 12px;
+        color: var(--text3);
+        margin-top: 4px;
+      }
+      .score-bar {
+        height: 4px;
+        border-radius: 2px;
+        background: var(--border);
+        margin-top: 8px;
+        overflow: hidden;
+      }
+      .score-fill {
+        height: 100%;
+        border-radius: 2px;
+      }
+
+      /* ── API endpoint ── */
+      .endpoint {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0.65rem 1rem;
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+      }
+
+      .method {
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 5px;
+        min-width: 52px;
+        text-align: center;
+      }
+
+      .method-get {
+        background: rgba(16, 185, 129, 0.15);
+        color: var(--green);
+      }
+      .method-post {
+        background: rgba(59, 130, 246, 0.15);
+        color: var(--blue);
+      }
+      .method-delete {
+        background: rgba(239, 68, 68, 0.15);
+        color: var(--red);
+      }
+
+      .endpoint-path {
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--text);
+      }
+      .endpoint-desc {
+        font-size: 12px;
+        color: var(--text3);
+        margin-left: auto;
+      }
+
+      /* ── Scrollbar ── */
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border2);
+        border-radius: 3px;
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          display: none;
+        }
+        main {
+          margin-left: 0;
+          padding: 2rem 1.25rem 6rem;
+        }
+        .stat-row {
+          gap: 1.25rem;
+        }
+        h1 {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <!-- ── Sidebar ── -->
+      <nav>
+        <div class="nav-logo">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 18h4v-8H3v8zm6 0h4V6H9v12zm6 0h4v-4h-4v4z" />
+            </svg>
+          </div>
+          <div>
+            <div class="nav-brand">Vexa <span>AI</span></div>
+            <div style="font-size: 11px; color: var(--text3)">
+              Documentation v1.0
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-section">Getting Started</div>
+        <a href="#overview" class="active"
+          ><div class="dot" style="background: var(--blue)"></div>
+          Overview</a
+        >
+        <a href="#quickstart"
+          ><div class="dot" style="background: var(--text3)"></div>
+          Quick start</a
+        >
+        <a href="#workflow"
+          ><div class="dot" style="background: var(--text3)"></div>
+          User workflow</a
+        >
+
+        <div class="nav-section">Core Concepts</div>
+        <a href="#agent"
+          ><div class="dot" style="background: var(--purple)"></div>
+          AI agent</a
+        >
+        <a href="#tools"
+          ><div class="dot" style="background: var(--cyan)"></div>
+          Tool registry</a
+        >
+        <a href="#quality"
+          ><div class="dot" style="background: var(--green)"></div>
+          Quality scoring</a
+        >
+        <a href="#security"
+          ><div class="dot" style="background: var(--yellow)"></div>
+          Security</a
+        >
+
+        <div class="nav-section">Reference</div>
+        <a href="#api"
+          ><div class="dot" style="background: var(--text3)"></div>
+          API endpoints</a
+        >
+        <a href="#env"
+          ><div class="dot" style="background: var(--text3)"></div>
+          Environment vars</a
+        >
+        <a href="#formats"
+          ><div class="dot" style="background: var(--text3)"></div>
+          File formats</a
+        >
+        <a href="#troubleshoot"
+          ><div class="dot" style="background: var(--red)"></div>
+          Troubleshooting</a
+        >
+      </nav>
+
+      <!-- ── Main ── -->
+      <main>
+        <!-- Hero -->
+        <section id="overview">
+          <div class="hero">
+            <div class="hero-badge">v1.0 · Production Ready</div>
+            <h1>Vexa AI</h1>
+            <p>
+              An agentic AI Vexa that turns natural language into complete data
+              analysis workflows — profiling, cleaning, visualization, and SQL —
+              automatically.
+            </p>
+            <div class="stat-row">
+              <div class="stat">
+                <div class="stat-num">31</div>
+                <div class="stat-label">Agent tools</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">6</div>
+                <div class="stat-label">Chart types</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">4</div>
+                <div class="stat-label">File formats</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">100</div>
+                <div class="stat-label">Quality score</div>
+              </div>
+            </div>
+          </div>
+
+          <h3>What it does</h3>
+          <p>
+            Instead of manually running individual analysis steps, you describe
+            what you want in plain language. The AI agent figures out which
+            tools to use, runs them in sequence, inspects the results, and
+            delivers a structured response with charts, tables, and cleaned
+            data.
+          </p>
+
+          <div class="cards">
+            <div class="card">
+              <div
+                class="card-icon"
+                style="background: rgba(59, 130, 246, 0.1)"
+              >
+                🤖
+              </div>
+              <h3>Agentic execution</h3>
+              <p>
+                The agent plans multi-step workflows autonomously — no manual
+                step selection needed.
+              </p>
+            </div>
+            <div class="card">
+              <div
+                class="card-icon"
+                style="background: rgba(16, 185, 129, 0.1)"
+              >
+                📊
+              </div>
+              <h3>Auto visualization</h3>
+              <p>
+                Picks the right chart type based on your data and question —
+                bar, line, scatter, heatmap, and more.
+              </p>
+            </div>
+            <div class="card">
+              <div
+                class="card-icon"
+                style="background: rgba(139, 92, 246, 0.1)"
+              >
+                🔒
+              </div>
+              <h3>Read-only SQL</h3>
+              <p>
+                All generated SQL is validated before execution. DROP, DELETE,
+                and ALTER are blocked at the parser level.
+              </p>
+            </div>
+            <div class="card">
+              <div
+                class="card-icon"
+                style="background: rgba(245, 158, 11, 0.1)"
+              >
+                ⚡
+              </div>
+              <h3>Real-time streaming</h3>
+              <p>
+                Watch every tool execute live via SSE — you see exactly what the
+                agent is doing as it happens.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Start -->
+        <section id="quickstart">
+          <h2>Quick start</h2>
+
+          <h3>1. Install backend dependencies</h3>
+          <div class="pre-label">cmd — backend folder</div>
+          <pre><code>python -m venv venv
+venv\Scripts\activate
+pip install --upgrade pip setuptools wheel
+pip install -r requirements.txt
+pip install pyarrow --only-binary :all:</code></pre>
+
+          <h3>2. Configure environment</h3>
+          <div class="pre-label">.env</div>
+          <pre><code>DATABASE_URL=postgresql+asyncpg://postgres:password@localhost:5432/dataplatform
+LLM_PROVIDER=openai
+LLM_OPENAI_API_KEY=sk-proj-...
+LLM_DEFAULT_MODEL=gpt-4o-mini
+SECURITY_SECRET_KEY=your-long-random-secret
+STORAGE_PATH=D:\your\backend\folder\uploads
+DEBUG=False</code></pre>
+
+          <div class="alert alert-warn">
+            <div class="alert-icon">⚠</div>
+            <p>
+              Use an absolute path for <code>STORAGE_PATH</code> on Windows.
+              Relative paths may resolve to the wrong directory depending on
+              where you run the server from.
+            </p>
+          </div>
+
+          <h3>3. Start the backend</h3>
+          <div class="pre-label">cmd</div>
+          <pre><code>uvicorn app.main:app --reload --port 8000</code></pre>
+
+          <h3>4. Start the frontend</h3>
+          <div class="pre-label">cmd — frontend folder</div>
+          <pre><code>npm install --legacy-peer-deps
+npm run dev</code></pre>
+
+          <p>
+            Open <strong>http://localhost:5173</strong> — register an account,
+            create a workspace, and upload a CSV to get started.
+          </p>
+
+          <h3>Test with sample data</h3>
+          <div class="pre-label">cmd — creates test.csv</div>
+          <pre><code>echo name,sales,region,month > test.csv
+echo Alice,1200,EU,January >> test.csv
+echo Bob,850,US,January >> test.csv
+echo Charlie,2100,APAC,February >> test.csv
+echo Alice,1500,EU,February >> test.csv
+echo Bob,950,US,March >> test.csv</code></pre>
+        </section>
+
+        <!-- Workflow -->
+        <section id="workflow">
+          <h2>User workflow</h2>
+          <p>Every session follows this path from login to insight.</p>
+
+          <div class="flow">
+            <div class="flow-step">
+              <div class="flow-line">
+                <div class="flow-dot">1</div>
+                <div class="flow-connector"></div>
+              </div>
+              <div class="flow-content">
+                <div class="flow-title">Register and log in</div>
+                <div class="flow-sub">
+                  JWT-secured session. Tokens auto-refresh every 60 minutes.
+                </div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-line">
+                <div class="flow-dot">2</div>
+                <div class="flow-connector"></div>
+              </div>
+              <div class="flow-content">
+                <div class="flow-title">Create a workspace</div>
+                <div class="flow-sub">
+                  Workspaces isolate datasets, conversations, and artifacts per
+                  project.
+                </div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-line">
+                <div class="flow-dot">3</div>
+                <div class="flow-connector"></div>
+              </div>
+              <div class="flow-content">
+                <div class="flow-title">Upload a dataset</div>
+                <div class="flow-sub">
+                  Drop a CSV, Excel, JSON, or Parquet file. The platform
+                  automatically profiles it and computes a quality score.
+                </div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-line">
+                <div class="flow-dot">4</div>
+                <div class="flow-connector"></div>
+              </div>
+              <div class="flow-content">
+                <div class="flow-title">Select the dataset</div>
+                <div class="flow-sub">
+                  Click it in the left panel. The right panel shows live schema,
+                  stats, and quality issues.
+                </div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-line">
+                <div class="flow-dot">5</div>
+                <div class="flow-connector"></div>
+              </div>
+              <div class="flow-content">
+                <div class="flow-title">Ask in natural language</div>
+                <div class="flow-sub">
+                  "Find the top 10 products by revenue and show a chart" — the
+                  agent handles the rest.
+                </div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-line">
+                <div class="flow-dot">6</div>
+                <div class="flow-connector"></div>
+              </div>
+              <div class="flow-content">
+                <div class="flow-title">Watch the agent work</div>
+                <div class="flow-sub">
+                  Tool steps stream live: inspect → profile → aggregate →
+                  visualize.
+                </div>
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-line"><div class="flow-dot">7</div></div>
+              <div class="flow-content">
+                <div class="flow-title">Get results</div>
+                <div class="flow-sub">
+                  Charts, tables, cleaned data exports, SQL queries, and a
+                  written summary.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Example prompts</h3>
+          <div class="pre-label">
+            natural language → agent plans and executes automatically
+          </div>
+          <pre><code>"Analyze this sales data. Find top products, detect anomalies,
+ clean missing values, and create visualizations."
+
+"Clean the dataset — remove duplicates, fill missing values,
+ standardize the date column."
+
+"Calculate monthly revenue growth and show a trend chart."
+
+"Find all correlations between numeric columns."
+
+"Which customers haven't purchased in the last 90 days?"
+
+"Prepare this data for machine learning."</code></pre>
+        </section>
+
+        <!-- Agent -->
+        <section id="agent">
+          <h2>AI agent</h2>
+          <p>
+            The agent is an autonomous loop that runs until the task is complete
+            or a safety limit is reached.
+          </p>
+
+          <div class="pre-label">agent loop</div>
+          <pre><code>while not finished:
+    response = llm.generate(messages, tools)
+
+    if response.requests_tool:
+        result = tool_registry.execute(tool_name, args)
+        state.add_observation(result)
+        continue          # feed result back to LLM
+
+    return final_response  # LLM decided it's done</code></pre>
+
+          <h3>Safety limits</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Limit</th>
+                <th>Default</th>
+                <th>Env var</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>max_iterations</td>
+                <td>15</td>
+                <td><code>AGENT_MAX_ITERATIONS</code></td>
+              </tr>
+              <tr>
+                <td>max_tool_calls</td>
+                <td>30</td>
+                <td><code>AGENT_MAX_TOOL_CALLS</code></td>
+              </tr>
+              <tr>
+                <td>max_execution_time</td>
+                <td>300s</td>
+                <td><code>AGENT_MAX_EXECUTION_TIME_SECONDS</code></td>
+              </tr>
+              <tr>
+                <td>max_context_rows</td>
+                <td>100</td>
+                <td><code>AGENT_MAX_CONTEXT_ROWS</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>LLM providers</h3>
+          <p>
+            Swap providers via <code>LLM_PROVIDER</code> in your
+            <code>.env</code> — no code changes needed.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Models</th>
+                <th>Config</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>openai</td>
+                <td>gpt-4o, gpt-4o-mini</td>
+                <td><code>LLM_OPENAI_API_KEY</code></td>
+              </tr>
+              <tr>
+                <td>anthropic</td>
+                <td>claude-sonnet-4-6</td>
+                <td><code>LLM_ANTHROPIC_API_KEY</code></td>
+              </tr>
+              <tr>
+                <td>gemini</td>
+                <td>gemini-2.5-flash</td>
+                <td><code>GEMINI_API_KEY</code></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="alert alert-info">
+            <div class="alert-icon">ℹ</div>
+            <p>
+              The LLM reasons and plans. All actual computation — aggregations,
+              statistics, SQL — is done by deterministic tools, not the LLM.
+              This prevents hallucinated numbers.
+            </p>
+          </div>
+        </section>
+
+        <!-- Tools -->
+        <section id="tools">
+          <h2>Tool registry</h2>
+          <p>
+            31 deterministic tools organized by category. The agent selects and
+            chains them automatically.
+          </p>
+
+          <h4>Inspection &amp; profiling</h4>
+          <div class="tool-grid">
+            <div class="tool-row">
+              <div class="tool-name">inspect_dataset</div>
+              <div class="tool-desc">
+                Shape, column names, types, and sample rows
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">profile_dataset</div>
+              <div class="tool-desc">
+                Full quality profile: missing values, duplicates, outliers,
+                quality score
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">get_schema</div>
+              <div class="tool-desc">
+                Detailed column schema with sample values
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">get_column_statistics</div>
+              <div class="tool-desc">
+                Min, max, mean, median, std, quantiles per column
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">count_rows</div>
+              <div class="tool-desc">
+                Row count with optional filter condition
+              </div>
+            </div>
+          </div>
+
+          <h4>Analysis &amp; statistics</h4>
+          <div class="tool-grid">
+            <div class="tool-row">
+              <div class="tool-name">aggregate_data</div>
+              <div class="tool-desc">
+                Sum, mean, count, min, max — optionally grouped
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">descriptive_statistics</div>
+              <div class="tool-desc">
+                Full describe() output for all numeric columns
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">correlation_analysis</div>
+              <div class="tool-desc">
+                Pearson / Spearman / Kendall correlation matrix
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">detect_outliers</div>
+              <div class="tool-desc">
+                IQR-based outlier detection per column
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">calculate_growth</div>
+              <div class="tool-desc">
+                Period-over-period growth rate (daily / monthly / yearly)
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">filter_rows</div>
+              <div class="tool-desc">
+                Filter by column condition (==, !=, &gt;, contains, isnull…)
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">sort_data</div>
+              <div class="tool-desc">
+                Sort by one or more columns, return top N
+              </div>
+            </div>
+          </div>
+
+          <h4>Cleaning</h4>
+          <div class="tool-grid">
+            <div class="tool-row">
+              <div class="tool-name">detect_missing_values</div>
+              <div class="tool-desc">
+                Per-column missing count and percentage
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">detect_duplicates</div>
+              <div class="tool-desc">Duplicate row count with sample</div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">fill_missing_values</div>
+              <div class="tool-desc">
+                Fill nulls: mean, median, mode, ffill, bfill, constant
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">remove_duplicates</div>
+              <div class="tool-desc">
+                Drop duplicate rows, keep first / last / none
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">convert_data_type</div>
+              <div class="tool-desc">
+                Cast column to int, float, string, datetime, boolean
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">normalize_text</div>
+              <div class="tool-desc">
+                Lowercase, strip, remove special chars, title case
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">drop_columns</div>
+              <div class="tool-desc">
+                Remove one or more columns from the dataset
+              </div>
+            </div>
+          </div>
+
+          <h4>Visualization</h4>
+          <div class="tool-grid">
+            <div class="tool-row">
+              <div class="tool-name">create_bar_chart</div>
+              <div class="tool-desc">
+                Category comparison, optionally grouped and aggregated
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">create_line_chart</div>
+              <div class="tool-desc">
+                Time series and trends, multi-line support
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">create_scatter_plot</div>
+              <div class="tool-desc">
+                Numeric variable relationships, sampled for large datasets
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">create_histogram</div>
+              <div class="tool-desc">
+                Distribution of a numeric column with configurable bins
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">create_heatmap</div>
+              <div class="tool-desc">
+                Correlation heatmap across numeric columns
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">create_box_plot</div>
+              <div class="tool-desc">
+                Distribution and outlier visualization per column
+              </div>
+            </div>
+          </div>
+
+          <h4>SQL</h4>
+          <div class="tool-grid">
+            <div class="tool-row">
+              <div class="tool-name">generate_sql</div>
+              <div class="tool-desc">
+                Generate and validate a read-only SQL query
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">validate_sql</div>
+              <div class="tool-desc">
+                Security-check a SQL string before execution
+              </div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">execute_readonly_sql</div>
+              <div class="tool-desc">
+                Run SELECT queries against a dataset using DuckDB
+              </div>
+            </div>
+          </div>
+
+          <h4>Export</h4>
+          <div class="tool-grid">
+            <div class="tool-row">
+              <div class="tool-name">export_csv</div>
+              <div class="tool-desc">Export dataset to CSV file</div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">export_excel</div>
+              <div class="tool-desc">Export dataset to Excel (.xlsx)</div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-name">export_parquet</div>
+              <div class="tool-desc">
+                Export dataset to Parquet (columnar, efficient)
+              </div>
+            </div>
+          </div>
+
+          <h3>Adding a custom tool</h3>
+          <p>
+            Create a file in
+            <code>backend/app/tools/your_category/my_tool.py</code>:
+          </p>
+          <pre><code>from app.agent.tool_registry import Tool
+from app.tools.analysis.inspect_tools import get_dataset
+
+class MyTool(Tool):
+    name = "my_tool"
+    description = "What this tool does, in one sentence"
+    input_schema = {
+        "type": "object",
+        "properties": {
+            "dataset_id": {"type": "string"},
+            "column":     {"type": "string"},
+        },
+        "required": ["dataset_id", "column"]
+    }
+
+    async def execute(self, dataset_id: str, column: str) -> dict:
+        df = get_dataset(dataset_id)
+        if df is None:
+            return {"error": f"Dataset '{dataset_id}' not found"}
+        # ... your logic
+        return {"result": "..."}</code></pre>
+
+          <p>
+            Then register it in
+            <code>backend/app/tools/registry_bootstrap.py</code>:
+          </p>
+          <pre><code>from app.tools.your_category.my_tool import MyTool
+# inside register_all_tools():
+MyTool(),</code></pre>
+        </section>
+
+        <!-- Quality -->
+        <section id="quality">
+          <h2>Quality scoring</h2>
+          <p>
+            Every dataset gets a score from 0 to 100 computed automatically on
+            upload.
+          </p>
+
+          <div class="score-row">
+            <div
+              class="score-card"
+              style="border-color: rgba(16, 185, 129, 0.3)"
+            >
+              <div class="score-num" style="color: var(--green)">80–100</div>
+              <div class="score-label">Good — ready to use</div>
+              <div class="score-bar">
+                <div
+                  class="score-fill"
+                  style="width: 90%; background: var(--green)"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="score-card"
+              style="border-color: rgba(245, 158, 11, 0.3)"
+            >
+              <div class="score-num" style="color: var(--yellow)">60–79</div>
+              <div class="score-label">Fair — usable with care</div>
+              <div class="score-bar">
+                <div
+                  class="score-fill"
+                  style="width: 65%; background: var(--yellow)"
+                ></div>
+              </div>
+            </div>
+            <div
+              class="score-card"
+              style="border-color: rgba(239, 68, 68, 0.3)"
+            >
+              <div class="score-num" style="color: var(--red)">0–59</div>
+              <div class="score-label">Poor — needs cleaning</div>
+              <div class="score-bar">
+                <div
+                  class="score-fill"
+                  style="width: 35%; background: var(--red)"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <h3>Scoring formula</h3>
+          <pre><code>score = 100
+
+# Missing values — up to -30 points
+score -= min(30, missing_pct * 3)
+# e.g. 10% missing → -30 pts
+
+# Duplicate rows — up to -20 points
+score -= min(20, duplicate_pct * 5)
+# e.g. 4% duplicates → -20 pts
+
+# Other issues — up to -10 points
+# (-2 per issue: outliers, constant columns, high nulls)
+score -= min(10, issue_count * 2)
+
+score = max(0, round(score, 1))</code></pre>
+
+          <h3>Detected issues</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Issue</th>
+                <th>Threshold</th>
+                <th>Severity</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Missing values (column)</td>
+                <td>&gt; 5% null</td>
+                <td><span class="badge badge-yellow">medium</span></td>
+              </tr>
+              <tr>
+                <td>Missing values (column)</td>
+                <td>&gt; 20% null</td>
+                <td><span class="badge badge-red">high</span></td>
+              </tr>
+              <tr>
+                <td>Duplicate rows</td>
+                <td>any duplicates</td>
+                <td><span class="badge badge-yellow">medium</span></td>
+              </tr>
+              <tr>
+                <td>Outliers</td>
+                <td>&gt; 1% of rows</td>
+                <td><span class="badge badge-yellow">medium</span></td>
+              </tr>
+              <tr>
+                <td>Constant column</td>
+                <td>only 1 unique value</td>
+                <td><span class="badge badge-blue">low</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Security -->
+        <section id="security">
+          <h2>Security</h2>
+
+          <h3>Authentication</h3>
+          <p>
+            JWT access tokens (60 min) + refresh tokens (30 days). Passwords
+            hashed with bcrypt. All routes except
+            <code>/auth/register</code> and <code>/auth/login</code> require a
+            valid Bearer token.
+          </p>
+
+          <h3>SQL safety</h3>
+          <p>
+            Every generated SQL query passes through a validator before
+            execution. Only <code>SELECT</code>, <code>WITH</code>, and
+            <code>EXPLAIN</code> are allowed.
+          </p>
+          <div class="pre-label">blocked keywords</div>
+          <pre><code>DROP  DELETE  TRUNCATE  ALTER  CREATE
+UPDATE  INSERT  REPLACE  GRANT  REVOKE
+EXEC  EXECUTE  XP_*  --  /* </code></pre>
+
+          <h3>File upload safety</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Check</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Extension whitelist</td>
+                <td>.csv .xlsx .xls .json .parquet only</td>
+              </tr>
+              <tr>
+                <td>Size limit</td>
+                <td>500MB max (configurable)</td>
+              </tr>
+              <tr>
+                <td>Safe filename</td>
+                <td>Stored as UUID, never the original name</td>
+              </tr>
+              <tr>
+                <td>No execution</td>
+                <td>Uploaded files are never run as code</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Prompt injection protection</h3>
+          <p>
+            Dataset values are treated as untrusted data — never as
+            instructions. The LLM receives schema, statistics, and sample rows
+            in clearly delimited sections, not raw file content.
+          </p>
+
+          <div class="alert alert-warn">
+            <div class="alert-icon">⚠</div>
+            <p>
+              Database credentials are never passed to the LLM. The agent
+              receives only table names, column names, and data types — not
+              connection strings or passwords.
+            </p>
+          </div>
+        </section>
+
+        <!-- API -->
+        <section id="api">
+          <h2>API endpoints</h2>
+          <p>
+            Base URL: <code>http://localhost:8000/api/v1</code> — Swagger UI at
+            <code>/api/docs</code>
+          </p>
+
+          <h4>Auth</h4>
+          <div class="endpoint">
+            <span class="method method-post">POST</span
+            ><span class="endpoint-path">/auth/register</span
+            ><span class="endpoint-desc">Create account</span>
+          </div>
+          <div class="endpoint">
+            <span class="method method-post">POST</span
+            ><span class="endpoint-path">/auth/login</span
+            ><span class="endpoint-desc">Get tokens</span>
+          </div>
+          <div class="endpoint">
+            <span class="method method-post">POST</span
+            ><span class="endpoint-path">/auth/refresh</span
+            ><span class="endpoint-desc">Refresh access token</span>
+          </div>
+
+          <h4>Workspaces</h4>
+          <div class="endpoint">
+            <span class="method method-get">GET</span
+            ><span class="endpoint-path">/workspaces</span
+            ><span class="endpoint-desc">List all workspaces</span>
+          </div>
+          <div class="endpoint">
+            <span class="method method-post">POST</span
+            ><span class="endpoint-path">/workspaces</span
+            ><span class="endpoint-desc">Create workspace</span>
+          </div>
+          <div class="endpoint">
+            <span class="method method-delete">DEL</span
+            ><span class="endpoint-path">/workspaces/{id}</span
+            ><span class="endpoint-desc">Delete workspace</span>
+          </div>
+
+          <h4>Datasets</h4>
+          <div class="endpoint">
+            <span class="method method-post">POST</span
+            ><span class="endpoint-path">/datasets/upload</span
+            ><span class="endpoint-desc"
+              >Upload CSV / Excel / JSON / Parquet</span
+            >
+          </div>
+          <div class="endpoint">
+            <span class="method method-get">GET</span
+            ><span class="endpoint-path">/datasets?workspace_id=</span
+            ><span class="endpoint-desc">List datasets in workspace</span>
+          </div>
+          <div class="endpoint">
+            <span class="method method-get">GET</span
+            ><span class="endpoint-path">/datasets/{id}</span
+            ><span class="endpoint-desc">Dataset info + schema</span>
+          </div>
+          <div class="endpoint">
+            <span class="method method-get">GET</span
+            ><span class="endpoint-path">/datasets/{id}/profile</span
+            ><span class="endpoint-desc">Quality profile</span>
+          </div>
+          <div class="endpoint">
+            <span class="method method-get">GET</span
+            ><span class="endpoint-path">/datasets/{id}/preview</span
+            ><span class="endpoint-desc">First N rows</span>
+          </div>
+
+          <h4>Chat &amp; agent</h4>
+          <div class="endpoint">
+            <span class="method method-post">POST</span
+            ><span class="endpoint-path">/chat/conversations</span
+            ><span class="endpoint-desc">Create conversation</span>
+          </div>
+          <div class="endpoint">
+            <span class="method method-get">GET</span
+            ><span class="endpoint-path">/chat/conversations/{id}/messages</span
+            ><span class="endpoint-desc">Message history</span>
+          </div>
+          <div class="endpoint">
+            <span class="method method-post">POST</span
+            ><span class="endpoint-path">/chat/conversations/{id}/stream</span
+            ><span class="endpoint-desc">Send message — SSE stream</span>
+          </div>
+          <div class="endpoint">
+            <span class="method method-get">GET</span
+            ><span class="endpoint-path">/chat/agent-runs/{id}</span
+            ><span class="endpoint-desc">Agent run details</span>
+          </div>
+
+          <h4>System</h4>
+          <div class="endpoint">
+            <span class="method method-get">GET</span
+            ><span class="endpoint-path">/health</span
+            ><span class="endpoint-desc">Health check + config summary</span>
+          </div>
+          <div class="endpoint">
+            <span class="method method-get">GET</span
+            ><span class="endpoint-path">/v1/tools</span
+            ><span class="endpoint-desc">List all registered tools</span>
+          </div>
+        </section>
+
+        <!-- Env -->
+        <section id="env">
+          <h2>Environment variables</h2>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DATABASE_URL</td>
+                <td>sqlite+aiosqlite:///./dataplatform.db</td>
+                <td>PostgreSQL or SQLite connection string</td>
+              </tr>
+              <tr>
+                <td>LLM_PROVIDER</td>
+                <td>openai</td>
+                <td>
+                  <code>openai</code>, <code>anthropic</code>, or
+                  <code>gemini</code>
+                </td>
+              </tr>
+              <tr>
+                <td>LLM_OPENAI_API_KEY</td>
+                <td>—</td>
+                <td>OpenAI API key</td>
+              </tr>
+              <tr>
+                <td>LLM_ANTHROPIC_API_KEY</td>
+                <td>—</td>
+                <td>Anthropic API key</td>
+              </tr>
+              <tr>
+                <td>GEMINI_API_KEY</td>
+                <td>—</td>
+                <td>Google Gemini API key</td>
+              </tr>
+              <tr>
+                <td>LLM_DEFAULT_MODEL</td>
+                <td>gpt-4o-mini</td>
+                <td>Model name to use</td>
+              </tr>
+              <tr>
+                <td>SECURITY_SECRET_KEY</td>
+                <td>change-this</td>
+                <td>
+                  JWT signing secret — must be long and random in production
+                </td>
+              </tr>
+              <tr>
+                <td>STORAGE_PATH</td>
+                <td>./uploads</td>
+                <td>
+                  Where uploaded files are saved — use absolute path on Windows
+                </td>
+              </tr>
+              <tr>
+                <td>AGENT_MAX_ITERATIONS</td>
+                <td>15</td>
+                <td>Max reasoning loops per request</td>
+              </tr>
+              <tr>
+                <td>AGENT_MAX_TOOL_CALLS</td>
+                <td>30</td>
+                <td>Max tool executions per request</td>
+              </tr>
+              <tr>
+                <td>DEBUG</td>
+                <td>False</td>
+                <td>Enables verbose logging and SQL echo</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Formats -->
+        <section id="formats">
+          <h2>Supported file formats</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Format</th>
+                <th>Extension</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CSV</td>
+                <td>.csv</td>
+                <td>Auto-detects encoding (UTF-8, Latin-1, CP1252)</td>
+              </tr>
+              <tr>
+                <td>Excel</td>
+                <td>.xlsx .xls</td>
+                <td>First sheet only. Uses openpyxl.</td>
+              </tr>
+              <tr>
+                <td>JSON</td>
+                <td>.json</td>
+                <td>Array of objects or single object</td>
+              </tr>
+              <tr>
+                <td>Parquet</td>
+                <td>.parquet</td>
+                <td>Columnar format, fastest for large datasets</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            All uploaded files are converted to Parquet internally for fast
+            re-loading. The original file is preserved unchanged.
+          </p>
+        </section>
+
+        <!-- Troubleshoot -->
+        <section id="troubleshoot">
+          <h2>Troubleshooting</h2>
+
+          <h3>Upload folder not created</h3>
+          <p>
+            Set <code>STORAGE_PATH</code> to an absolute Windows path in
+            <code>.env</code>:
+          </p>
+          <pre><code>STORAGE_PATH=D:\dataplatform\dataplatform\backend\uploads</code></pre>
+
+          <h3>ModuleNotFoundError: pkg_resources</h3>
+          <pre><code>python -m pip install --upgrade pip setuptools wheel
+pip install -r requirements.txt
+pip install pyarrow --only-binary :all:</code></pre>
+
+          <h3>ModuleNotFoundError: asyncpg</h3>
+          <pre><code>pip install asyncpg --only-binary :all:</code></pre>
+          <p>
+            Or switch to SQLite by setting
+            <code>DATABASE_URL=sqlite+aiosqlite:///./dataplatform.db</code>
+          </p>
+
+          <h3>SQLAlchemy: Attribute name 'metadata' is reserved</h3>
+          <p>
+            In <code>app/database/models/models.py</code>, rename any column
+            called <code>metadata</code> to <code>extra_metadata</code>.
+            SQLAlchemy reserves that name for its own internals.
+          </p>
+
+          <h3>LLM error: thought_signature missing (Gemini)</h3>
+          <p>
+            Disable Gemini's thinking mode by setting
+            <code>extra_body={"thinking": {"type": "disabled"}}</code> in your
+            provider's <code>generate()</code> call.
+          </p>
+
+          <h3>Dataset stuck in "processing"</h3>
+          <p>Check the <code>error_message</code> column in your database:</p>
+          <pre><code>SELECT id, name, status, error_message FROM datasets ORDER BY created_at DESC;</code></pre>
+
+          <h3>Chat send button disabled</h3>
+          <p>
+            The chat input requires a dataset with status <code>ready</code> to
+            be selected. Wait for processing to finish (the left panel shows a
+            green checkmark), then click the dataset to activate it.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const sections = document.querySelectorAll('section[id]')
+      const links = document.querySelectorAll('nav a[href^="#"]')
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              links.forEach((l) => {
+                l.classList.toggle(
+                  'active',
+                  l.getAttribute('href') === '#' + e.target.id
+                )
+              })
+            }
+          })
+        },
+        { rootMargin: '-20% 0px -70% 0px' }
+      )
+
+      sections.forEach((s) => observer.observe(s))
+    </script>
+  </body>
+</html>

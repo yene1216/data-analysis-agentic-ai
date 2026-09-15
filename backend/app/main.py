@@ -70,13 +70,14 @@ async def generic_exception_handler(request: Request, exc: Exception):
 
 
 # Routes
-from app.api.routes import auth, workspaces, datasets, chat, export_files
+from app.api.routes import auth, workspaces, datasets, chat, export_files, documentation
 
 app.include_router(auth.router, prefix=settings.api_prefix)
 app.include_router(workspaces.router, prefix=settings.api_prefix)
 app.include_router(datasets.router, prefix=settings.api_prefix)
 app.include_router(chat.router, prefix=settings.api_prefix)
 app.include_router(export_files.router, prefix=settings.api_prefix)
+app.include_router(documentation.router, prefix=settings.api_prefix)
 
 
 @app.get("/api/health")

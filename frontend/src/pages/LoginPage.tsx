@@ -24,7 +24,9 @@ export default function LoginPage() {
         await login(email, password)
       }
       navigate('/')
-    } catch { /* error shown via store */ }
+    } catch {
+      /* error shown via store */
+    }
   }
 
   return (
@@ -36,16 +38,23 @@ export default function LoginPage() {
             <BarChart2 size={22} className="text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-white">DataPlatform <span className="text-blue-400">AI</span></h1>
-            <p className="text-gray-500 text-xs">Agentic Data Analysis Platform</p>
+            <h1 className="text-xl font-bold text-white">
+              Vexa <span className="text-blue-400">AI</span>
+            </h1>
+            <p className="text-gray-500 text-xs">
+              Agentic Data Analysis Platform
+            </p>
           </div>
         </div>
 
         <div className="card p-6">
           <div className="flex bg-gray-800 rounded-lg p-1 mb-5">
-            {(['login', 'register'] as const).map(m => (
-              <button key={m} onClick={() => setMode(m)}
-                className={`flex-1 py-1.5 text-sm font-medium rounded-md transition-all ${mode === m ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-gray-200'}`}>
+            {(['login', 'register'] as const).map((m) => (
+              <button
+                key={m}
+                onClick={() => setMode(m)}
+                className={`flex-1 py-1.5 text-sm font-medium rounded-md transition-all ${mode === m ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-gray-200'}`}
+              >
                 {m === 'login' ? 'Sign In' : 'Register'}
               </button>
             ))}
@@ -55,44 +64,89 @@ export default function LoginPage() {
             {mode === 'register' && (
               <div>
                 <label className="label">Full Name</label>
-                <input className="input" value={fullName} onChange={e => setFullName(e.target.value)} placeholder="Jane Smith" />
+                <input
+                  className="input"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="Jane Smith"
+                />
               </div>
             )}
             {mode === 'register' && (
               <div>
                 <label className="label">Username *</label>
-                <input className="input" value={username} onChange={e => setUsername(e.target.value)} placeholder="janesmith" required />
+                <input
+                  className="input"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  placeholder="janesmith"
+                  required
+                />
               </div>
             )}
             <div>
               <label className="label">Email *</label>
-              <input className="input" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@company.com" required />
+              <input
+                className="input"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@company.com"
+                required
+              />
             </div>
             <div>
               <label className="label">Password *</label>
               <div className="relative">
-                <input className="input pr-10" type={showPw ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" required minLength={8} />
-                <button type="button" onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300">
+                <input
+                  className="input pr-10"
+                  type={showPw ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  required
+                  minLength={8}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPw(!showPw)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"
+                >
                   {showPw ? <EyeOff size={14} /> : <Eye size={14} />}
                 </button>
               </div>
             </div>
 
             {error && (
-              <div className="text-red-400 text-xs bg-red-900/20 border border-red-800 rounded-lg p-2.5">{error}</div>
+              <div className="text-red-400 text-xs bg-red-900/20 border border-red-800 rounded-lg p-2.5">
+                {error}
+              </div>
             )}
 
-            <button type="submit" disabled={isLoading} className="btn-primary w-full justify-center py-2.5 mt-4">
-              {isLoading ? <Loader2 size={16} className="animate-spin" /> : null}
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="btn-primary w-full justify-center py-2.5 mt-4"
+            >
+              {isLoading ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : null}
               {mode === 'login' ? 'Sign In' : 'Create Account'}
             </button>
           </form>
         </div>
 
         <p className="text-center text-gray-600 text-xs mt-4">
-          {mode === 'login' ? "Don't have an account? " : "Already have an account? "}
-          <button onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); clearError() }}
-            className="text-blue-400 hover:text-blue-300">
+          {mode === 'login'
+            ? "Don't have an account? "
+            : 'Already have an account? '}
+          <button
+            onClick={() => {
+              setMode(mode === 'login' ? 'register' : 'login')
+              clearError()
+            }}
+            className="text-blue-400 hover:text-blue-300"
+          >
             {mode === 'login' ? 'Register' : 'Sign In'}
           </button>
         </p>

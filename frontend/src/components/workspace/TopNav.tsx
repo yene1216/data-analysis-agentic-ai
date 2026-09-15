@@ -75,7 +75,7 @@ export default function TopNav() {
         <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center">
           <BarChart2 size={16} className="text-white" />
         </div>
-        <span className="font-bold text-white text-sm hidden sm:block">DataPlatform<span className="text-blue-400"> AI</span></span>
+        <span className="font-bold text-white text-sm hidden sm:block">Vexa<span className="text-blue-400"> AI</span></span>
       </Link>
 
       <WorkspaceSwitcher />

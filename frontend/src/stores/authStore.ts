@@ -8,7 +8,12 @@ interface AuthState {
   isLoading: boolean
   error: string | null
   login: (email: string, password: string) => Promise<void>
-  register: (email: string, username: string, password: string, fullName?: string) => Promise<void>
+  register: (
+    email: string,
+    username: string,
+    password: string,
+    fullName?: string
+  ) => Promise<void>
   logout: () => void
   clearError: () => void
 }
@@ -26,9 +31,21 @@ export const useAuthStore = create<AuthState>((set) => ({
       localStorage.setItem('refresh_token', tokens.refresh_token)
       // Decode user from token
       const payload = JSON.parse(atob(tokens.access_token.split('.')[1]))
-      set({ user: { id: payload.sub, email: payload.email, role: payload.role, username: '', is_active: true, created_at: '' }, isLoading: false })
+      set({
+        user: {
+          id: payload.sub,
+          email: payload.email,
+          role: payload.role,
+          username: '',
+          is_active: true,
+          created_at: '',
+        },
+        isLoading: false,
+      })
     } catch (err: unknown) {
-      const msg = axios.isAxiosError(err) ? err.response?.data?.detail || err.message : 'Login failed'
+      const msg = axios.isAxiosError(err)
+        ? err.response?.data?.detail || err.message
+        : 'Login failed'
       set({ error: msg, isLoading: false })
       throw err
     }
@@ -40,7 +57,9 @@ export const useAuthStore = create<AuthState>((set) => ({
       await authApi.register({ email, username, password, full_name: fullName })
       set({ isLoading: false })
     } catch (err: unknown) {
-      const msg = axios.isAxiosError(err) ? err.response?.data?.detail || err.message : 'Registration failed'
+      const msg = axios.isAxiosError(err)
+        ? err.response?.data?.detail || err.message
+        : 'Registration failed'
       set({ error: msg, isLoading: false })
       throw err
     }
@@ -60,9 +79,20 @@ if (token) {
   try {
     const payload = JSON.parse(atob(token.split('.')[1]))
     if (payload.exp > Date.now() / 1000) {
-      useAuthStore.setState({ user: { id: payload.sub, email: payload.email, role: payload.role, username: '', is_active: true, created_at: '' } })
+      useAuthStore.setState({
+        user: {
+          id: payload.sub,
+          email: payload.email,
+          role: payload.role,
+          username: '',
+          is_active: true,
+          created_at: '',
+        },
+      })
     } else {
       localStorage.clear()
     }
-  } catch { localStorage.clear() }
+  } catch {
+    localStorage.clear()
+  }
 }
