@@ -9,7 +9,7 @@ pydantic-settings>=2.2.0
 # Database & Async Drivers
 SQLAlchemy>=2.0.0
 asyncpg>=0.29.0
-allembic>=1.13.0
+alembic>=1.13.0
 greenlet>=3.0.0
 
 # Data Analysis & Machine Learning
