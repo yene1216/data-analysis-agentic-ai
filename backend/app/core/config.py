@@ -6,7 +6,10 @@ from pydantic import Field, field_validator
 
 
 class DatabaseSettings(BaseSettings):
-    url: str = Field(default="postgresql+asyncpg://postgres:yene%401221@127.0.0.1:5432/dataplatform")
+    url: str = Field(
+        default="postgresql+asyncpg://postgres:yene%401221@127.0.0.1:5432/dataplatform",
+        validation_alias="DATABASE_URL"  # Forces Pydantic to read Render's DATABASE_URL env var directly
+    )
     pool_size: int = 10
     max_overflow: int = 20
 
@@ -16,7 +19,7 @@ class DatabaseSettings(BaseSettings):
         if not v:
             return "postgresql+asyncpg://postgres:yene%401221@127.0.0.1:5432/dataplatform"
         
-        # Standardize Render's postgres:// and postgresql:// to use asyncpg
+        # Force asyncpg driver for all PostgreSQL scheme variations
         if v.startswith("postgres://"):
             return v.replace("postgres://", "postgresql+asyncpg://", 1)
         if v.startswith("postgresql://") and not v.startswith("postgresql+asyncpg://"):
@@ -24,8 +27,7 @@ class DatabaseSettings(BaseSettings):
         
         return v
 
-    model_config = {"env_prefix": "DATABASE_", "extra": "ignore"}
-
+    model_config = {"extra": "ignore"}
 
 class RedisSettings(BaseSettings):
     url: str = Field(default="redis://localhost:6379/0")
