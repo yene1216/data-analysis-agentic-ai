@@ -8,28 +8,36 @@ from app.database.models.models import User
 from app.schemas.schemas import UserCreate, UserLogin, UserResponse, TokenResponse
 from app.core.security import hash_password, verify_password, create_access_token, create_refresh_token, decode_token
 from app.database.models.base import generate_uuid
-
+import traceback
 router = APIRouter(prefix="/auth", tags=["auth"])
+
+
 
 
 @router.post("/register", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 async def register(data: UserCreate, db: AsyncSession = Depends(get_db)):
-    # Check duplicates
-    existing = await db.execute(select(User).where(User.email == data.email))
-    if existing.scalar_one_or_none():
-        raise HTTPException(400, "Email already registered")
+    try:
+        # Check duplicates
+        existing = await db.execute(select(User).where(User.email == data.email))
+        if existing.scalar_one_or_none():
+            raise HTTPException(400, "Email already registered")
 
-    user = User(
-        id=generate_uuid(),
-        email=data.email,
-        username=data.username,
-        hashed_password=hash_password(data.password),
-        full_name=data.full_name,
-    )
-    db.add(user)
-    await db.commit()
-    await db.refresh(user)
-    return user
+        user = User(
+            id=generate_uuid(),
+            email=data.email,
+            username=data.username,
+            hashed_password=hash_password(data.password),
+            full_name=data.full_name,
+        )
+        db.add(user)
+        await db.commit()
+        await db.refresh(user)
+        return user
+    except HTTPException:
+        raise  # re-raise 400s as-is
+    except Exception as e:
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 @router.post("/login", response_model=TokenResponse)
