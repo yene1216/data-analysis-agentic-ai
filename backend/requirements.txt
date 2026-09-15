@@ -14,7 +14,6 @@ astunparse==1.6.3
 async-lru==2.1.0
 asyncpg==0.31.0
 attrs==25.4.0
-audioop-lts==0.2.2
 babel==2.18.0
 beautifulsoup4==4.14.3
 bleach==6.3.0
