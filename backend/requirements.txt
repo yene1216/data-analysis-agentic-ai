@@ -24,3 +24,4 @@ pyjwt>=2.8.0
 passlib[bcrypt]>=1.7.4
 httpx>=0.27.0
 requests>=2.31.0
+structlog>=24.1.0
