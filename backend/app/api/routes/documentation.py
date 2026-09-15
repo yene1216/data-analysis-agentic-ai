@@ -12,9 +12,9 @@ templates = Jinja2Templates(directory=Path(__file__).parent.parent / "templates"
 @router.get("", include_in_schema=False)
 async def serve_docs(request: Request):
     return templates.TemplateResponse(
-        "docs.html",
-        {
-            "request": request,
+        request=request,
+        name="docs.html",
+        context={
             "title": "Vexa Documentation",
         }
     )
