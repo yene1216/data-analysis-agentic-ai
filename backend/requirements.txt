@@ -28,5 +28,5 @@ requests>=2.31.0
 structlog>=24.1.0
 email-validator>=2.1.0
 pyarrow 
-
+jinja2
 
